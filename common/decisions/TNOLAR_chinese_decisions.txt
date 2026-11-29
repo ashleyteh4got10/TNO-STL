@@ -377,10 +377,14 @@ TNOLAR_CHI_Ministry_of_National_Defense_category = {
 
 		timeout_effect = {
 			log = "[GetDateText]: [Root.GetName]: CHI_MND_JapanAlert_critical_point mission timer elapsed"
-			country_event = {
-				id = tnolar_chi_renli.1
-				days = 4
+			if = {
+				limit = { is_ai = no }
+				country_event = {
+					id = tnolar_chi_renli.1
+					days = 4
+				}
 			}
+			
 		}
 	}
 	
@@ -2891,12 +2895,14 @@ TNOLAR_CHI_Oil_Crisis_Category = {
     	days_mission_timeout = 21
     	selectable_mission = no
 		timeout_effect = {
-			add_stability = -1
-			add_political_power = -100
-
-			country_event = {
-				id = tnolar_chi_renli.1
-				days = 4
+			if = {
+				limit = { is_ai = no }
+				add_stability = -1
+				add_political_power = -100
+				country_event = {
+					id = tnolar_chi_renli.1
+					days = 4
+				}
 			}
 		}
 	}
