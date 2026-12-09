@@ -19,26 +19,6 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = "CPC_rebuild_1_medium_1_tt"
 			hidden_effect = {
-				set_country_flag = CPC_colonial_region
-				every_controlled_state = {
-					limit = {
-						OR = {
-							check_variable = { china_state_ref = 32 }
-							check_variable = { china_state_ref = 35 }
-							check_variable = { china_state_ref = 50 }
-							check_variable = { china_state_ref = 46 }
-							check_variable = { china_state_ref = 49 }
-							check_variable = { china_state_ref = 45 }
-							check_variable = { china_state_ref = 44 }
-							check_variable = { china_state_ref = 48 }
-							check_variable = { china_state_ref = 56 }
-							check_variable = { china_state_ref = 47 }
-							check_variable = { china_state_ref = 51 }
-							check_variable = { china_state_ref = 52 }
-						}
-					}
-					remove_core_of = CPC
-				}
 				TER_region_bureau_init = yes
 				TER_rebuild_initialization = yes
 				clear_array = CPGAC_ordinary_policy
@@ -296,55 +276,7 @@ focus_tree = {
 			set_temp_variable = { begin_ut_temp = token:CPGAC_u_anit_bandit_and_hage }
 			set_temp_variable = { days_temp = 150 }
 			TER_CPGAC_begin_an_urgent_task = yes
-			hidden_effect = {
-				every_controlled_state = {
-					limit = {
-						OR = {
-							check_variable = { china_state_ref = 44 }
-							check_variable = { china_state_ref = 45 }
-							check_variable = { china_state_ref = 46 }
-							check_variable = { china_state_ref = 47 }
-							check_variable = { china_state_ref = 48 }
-							check_variable = { china_state_ref = 49 }
-							check_variable = { china_state_ref = 50 }
-							check_variable = { china_state_ref = 51 }
-							check_variable = { china_state_ref = 52 }
-							check_variable = { china_state_ref = 53 }
-							check_variable = { china_state_ref = 56 }
-							check_variable = { china_state_ref = 27 }
-							check_variable = { china_state_ref = 24 }
-							check_variable = { china_state_ref = 23 }
-							check_variable = { china_state_ref = 25 }
-							check_variable = { china_state_ref = 6 }
-							check_variable = { china_state_ref = 2 }
-							check_variable = { china_state_ref = 4 }
-							check_variable = { china_state_ref = 5 }
-							check_variable = { china_state_ref = 33 }
-							check_variable = { china_state_ref = 34 }
-							check_variable = { china_state_ref = 1 }
-							check_variable = { china_state_ref = 31 }
-							check_variable = { china_state_ref = 32 }
-							check_variable = { china_state_ref = 36 }
-							check_variable = { china_state_ref = 7 }
-							check_variable = { china_state_ref = 8 }
-							check_variable = { china_state_ref = 9 }
-							check_variable = { china_state_ref = 10 }
-							check_variable = { china_state_ref = 11 }
-							check_variable = { china_state_ref = 12 }
-							check_variable = { china_state_ref = 13 }
-							check_variable = { china_state_ref = 14 }
-							check_variable = { china_state_ref = 30 }
-							check_variable = { china_state_ref = 19 }
-							check_variable = { china_state_ref = 18 }
-							check_variable = { china_state_ref = 20 }
-							check_variable = { china_state_ref = 32 }
-							check_variable = { china_state_ref = 35 }
-							check_variable = { china_state_ref = 54 }
-						}
-					}
-					set_demilitarized_zone = yes
-				}
-			}
+			hidden_effect = { country_event = STL_CPC_2_tip.2 }
 		}
 	}
 	focus = {
@@ -898,7 +830,17 @@ focus_tree = {
 		y = 3
 		prerequisite = { focus = CPC_rebuild_2_medium_3 }
 		completion_reward = {
-			add_to_variable = { CPC_war_support_factor = 0.1 }
+			custom_effect_tooltip = "CPC_rebuild_2_left_2_tt"
+			hidden_effect = {
+				every_controlled_state = {
+					limit = { check_variable = { this.state_population_k > 5000 } }
+					add_manpower = -500000
+				}
+				every_controlled_state = {
+					limit = { check_variable = { this.state_population_k > 1000 } }
+					add_manpower = -500000
+				}
+			}
 		}
 	}
 
@@ -910,10 +852,8 @@ focus_tree = {
 		y = 3
 		prerequisite = { focus = CPC_rebuild_2_medium_3 }
 		completion_reward = {
-			add_days_mission_timeout = {
-				mission = CPC_election_executing_task
-				days = -15
-			}
+			custom_effect_tooltip = "CPC_rebuild_2_right_2_tt"
+			add_to_variable = { max_election_task = 2 }
 		}
 	}
 	focus = {
@@ -935,10 +875,8 @@ focus_tree = {
 		y = 4
 		prerequisite = { focus = CPC_rebuild_2_right_2 }
 		completion_reward = {
-			add_days_mission_timeout = {
-				mission = CPC_election_executing_task
-				days = -15
-			}
+			custom_effect_tooltip = "CPC_rebuild_2_right_3_tt"
+			add_to_variable = { CPC_congress_process = 5 }
 		}
 	}
 	focus = {

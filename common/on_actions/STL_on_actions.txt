@@ -13,10 +13,11 @@ on_actions = {
 			if = {
 				limit = { has_country_flag = TER_rebuild_state }
 				subtract_from_variable = { recover_speed = 2 }
+				TER_recover_speed_buff_effect = yes
 				TER_rebuilding_effect = yes
 				TER_rebuild_complete = yes
 			}
-			if = {
+			else_if = {
 				limit = {
 					has_country_flag = TER_congress_state
 					check_variable = { CPC_congress_process < 60 }
@@ -30,7 +31,8 @@ on_actions = {
 			if = {
 				limit = {
 					has_country_flag = TER_congress_state
-					check_variable = { CPC_congress_process < 60 }
+					NOT = { has_country_flag = CPC_election_prepared }
+					check_variable = { CPC_congress_process < 59 }
 				}
 				TER_election_preparing_reduce = yes
 			}

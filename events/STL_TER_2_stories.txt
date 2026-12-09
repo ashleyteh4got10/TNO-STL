@@ -1,4 +1,5 @@
 add_namespace = STL_CPC_2_main_story
+add_namespace = STL_CPC_2_tip
 
 country_event = {
 	id = STL_CPC_2_main_story.1
@@ -29,6 +30,7 @@ country_event = {
 		name = STL_CPC_2_main_story.2.o
 		ai_chance = { factor = 100 }
 		complete_national_focus = CPC_rebuild_1_medium_1
+		hidden_effect = { country_event = STL_CPC_2_tip.1 }
 	}
 }
 country_event = {
@@ -363,6 +365,97 @@ country_event = {
 			hidden_effect = {
 				TER_region_bureau_complete = yes
 			}
+		}
+	}
+}
+
+country_event = {
+	id = STL_CPC_2_tip.1
+	title = STL_CPC_2_tip.1.t
+	desc = STL_CPC_2_tip.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = STL_CPC_2_tip.1.o
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = "STL_CPC_2_tip.1.tt"
+		set_country_flag = CPC_colonial_region
+		every_controlled_state = {
+			limit = {
+				OR = {
+					check_variable = { china_state_ref = 32 }
+					check_variable = { china_state_ref = 35 }
+					check_variable = { china_state_ref = 50 }
+					check_variable = { china_state_ref = 46 }
+					check_variable = { china_state_ref = 49 }
+					check_variable = { china_state_ref = 45 }
+					check_variable = { china_state_ref = 44 }
+					check_variable = { china_state_ref = 48 }
+					check_variable = { china_state_ref = 56 }
+					check_variable = { china_state_ref = 47 }
+					check_variable = { china_state_ref = 51 }
+					check_variable = { china_state_ref = 52 }
+				}
+			}
+			remove_core_of = CPC
+		}
+	}
+}
+country_event = {
+	id = STL_CPC_2_tip.2
+	title = STL_CPC_2_tip.2.t
+	desc = STL_CPC_2_tip.2.d
+	is_triggered_only = yes
+	
+	option = {
+		name = STL_CPC_2_tip.2.o
+		ai_chance = { factor = 100 }
+		every_controlled_state = {
+			limit = {
+				OR = {
+					check_variable = { china_state_ref = 44 }
+					check_variable = { china_state_ref = 45 }
+					check_variable = { china_state_ref = 46 }
+					check_variable = { china_state_ref = 47 }
+					check_variable = { china_state_ref = 48 }
+					check_variable = { china_state_ref = 49 }
+					check_variable = { china_state_ref = 50 }
+					check_variable = { china_state_ref = 51 }
+					check_variable = { china_state_ref = 52 }
+					check_variable = { china_state_ref = 53 }
+					check_variable = { china_state_ref = 56 }
+					check_variable = { china_state_ref = 27 }
+					check_variable = { china_state_ref = 24 }
+					check_variable = { china_state_ref = 23 }
+					check_variable = { china_state_ref = 25 }
+					check_variable = { china_state_ref = 6 }
+					check_variable = { china_state_ref = 2 }
+					check_variable = { china_state_ref = 4 }
+					check_variable = { china_state_ref = 5 }
+					check_variable = { china_state_ref = 33 }
+					check_variable = { china_state_ref = 34 }
+					check_variable = { china_state_ref = 1 }
+					check_variable = { china_state_ref = 31 }
+					check_variable = { china_state_ref = 32 }
+					check_variable = { china_state_ref = 36 }
+					check_variable = { china_state_ref = 7 }
+					check_variable = { china_state_ref = 8 }
+					check_variable = { china_state_ref = 9 }
+					check_variable = { china_state_ref = 10 }
+					check_variable = { china_state_ref = 11 }
+					check_variable = { china_state_ref = 12 }
+					check_variable = { china_state_ref = 13 }
+					check_variable = { china_state_ref = 14 }
+					check_variable = { china_state_ref = 30 }
+					check_variable = { china_state_ref = 19 }
+					check_variable = { china_state_ref = 18 }
+					check_variable = { china_state_ref = 20 }
+					check_variable = { china_state_ref = 32 }
+					check_variable = { china_state_ref = 35 }
+					check_variable = { china_state_ref = 54 }
+				}
+			}
+			set_demilitarized_zone = yes
 		}
 	}
 }
