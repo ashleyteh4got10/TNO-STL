@@ -402,7 +402,7 @@ TER_recover_speed_buff_effect = {
 							divide_temp_variable = { PP_compar_var = 2 }
 							check_variable = { PRC_[REGION]_PP_provided > PP_compar_var }
 						}
-						subtract_from_temp_variable = { recover_speed = 5 }
+						subtract_from_variable = { recover_speed = 5 }
 					}
 					else_if = {
 						limit = {
@@ -410,10 +410,10 @@ TER_recover_speed_buff_effect = {
 							multiply_temp_variable = { PP_compar_var = 0.1 }
 							check_variable = { PRC_[REGION]_PP_provided < PP_compar_var }
 						}
-						subtract_from_temp_variable = { recover_speed = 50 }
+						subtract_from_variable = { recover_speed = 50 }
 					}
 					else = {
-						subtract_from_temp_variable = { recover_speed = 10 }
+						subtract_from_variable = { recover_speed = 10 }
 					}
 				}
 			}
@@ -1143,44 +1143,50 @@ TER_ballot_prepare = {
 		}
 	}
 }
+TER_first_election = {
+	if = {
+		limit = { check_variable = { TER_ballot_candidate_vote_yes^0 = 1 } }
+		add_to_variable = { CPC_NPC_deng = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { TER_ballot_candidate_vote_yes^1 = 1 } }
+		add_to_variable = { CPC_NPC_chen = 1 }
+	}
+	if = {
+		limit = { check_variable = { CPC_NPC_deng > CPC_NPC_chen } }
+		set_country_flag = Deng_is_winner
+	}
+	else_if = {
+		limit = { check_variable = { CPC_NPC_deng < CPC_NPC_chen } }
+		set_country_flag = Chen_is_winner
+	}
+	else = {
+		country_event = STL_CPC_2_tip.3
+	}
+}
 TER_ballot_complete = {
-	add_to_temp_array = { TER_ballot_candidate_vote_yes = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_yes = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_yes = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_yes = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_yes = 0 }
-
-	add_to_temp_array = { TER_ballot_candidate_vote_no = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_no = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_no = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_no = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_no = 0 }
-
-	add_to_temp_array = { TER_ballot_candidate_vote_waive = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_waive = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_waive = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_waive = 0 }
-	add_to_temp_array = { TER_ballot_candidate_vote_waive = 0 }
-
 	for_each_loop = {
-		array = TER_ballot_candidate_vote
+		array = TER_ballot_candidate_list
+		index = i
+		value = v
+		add_to_array = { TER_ballot_candidate_vote_yes = 0 }
+		add_to_array = { TER_ballot_candidate_vote_no = 0 }
+		add_to_array = { TER_ballot_candidate_vote_waive = 0 }
+	}
+	for_each_loop = {
+		array = TER_ballot_candidate_list
 		index = i
 		value = v
 		if = {
-			limit = { check_variable = { v = 1 } }
+			limit = { check_variable = { TER_ballot_candidate_vote^i = 1 } }
 			add_to_variable = { TER_ballot_candidate_vote_yes^i = 1 }
 		}
 		else_if = {
-			limit = { check_variable = { v = 2 } }
+			limit = { check_variable = { TER_ballot_candidate_vote^i = 2 } }
 			add_to_variable = { TER_ballot_candidate_vote_no^i = 1 }
 		}
 		else = {
 			add_to_variable = { TER_ballot_candidate_vote_waive^i = 1 }
 		}
 	}
-	find_highest_in_array = {
-		array = TER_ballot_candidate_vote_yes
-		index = TER_ballot_candidate_winner_i
-	}
-	set_variable = { TER_ballot_candidate_winner = TER_ballot_candidate_list^TER_ballot_candidate_winner_i }
 }

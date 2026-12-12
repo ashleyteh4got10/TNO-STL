@@ -459,3 +459,44 @@ country_event = {
 		}
 	}
 }
+country_event = {
+	id = STL_CPC_2_tip.3
+	title = STL_CPC_2_tip.3.t
+	desc = STL_CPC_2_tip.3.d
+	is_triggered_only = yes
+	
+	option = {
+		name = STL_CPC_2_tip.3.o1
+		ai_chance = { factor = 100 }
+		if = {
+			limit = { has_country_flag = TER_congress_state }
+			add_to_variable = { CPC_NPC_deng = 1 }
+			TER_first_election = yes
+		}
+	}
+	option = {
+		name = STL_CPC_2_tip.3.o2
+		trigger = { check_variable = { TER_ballot_candidate_sum > 1 } }
+		ai_chance = { factor = 100 }
+		if = {
+			limit = { has_country_flag = TER_congress_state }
+			add_to_variable = { CPC_NPC_chen = 1 }
+			TER_first_election = yes
+		}
+	}
+	option = {
+		name = STL_CPC_2_tip.3.o3
+		trigger = { check_variable = { TER_ballot_candidate_sum > 2 } }
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = STL_CPC_2_tip.3.o4
+		trigger = { check_variable = { TER_ballot_candidate_sum > 3 } }
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = STL_CPC_2_tip.3.o5
+		trigger = { check_variable = { TER_ballot_candidate_sum > 4 } }
+		ai_chance = { factor = 100 }
+	}
+}
